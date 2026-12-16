@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="kk" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ADAL MARKET — «Ауыл дәмі» | Визитка</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Cinzel for luxury serif & Plus Jakarta Sans for clean Cyrillic/Latin UI -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind Configuration for Brand Colors & Typography -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        forest: {
+                            950: '#07170E',
+                            900: '#0D2818',
+                            800: '#123524',
+                            700: '#1A4731',
+                        },
+                        gold: {
+                            300: '#F3E5AB',
+                            400: '#E5C76B',
+                            500: '#D4AF37',
+                            600: '#C5A059',
+                            700: '#9E7B36',
+                        },
+                        cream: '#FAF9F6',
+                    },
+                    fontFamily: {
+                        display: ['Cinzel', 'serif'],
+                        serifAccent: ['Cormorant Garamond', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'gold-glow': '0 10px 30px -10px rgba(212, 175, 55, 0.25)',
+                        'card-depth': '0 25px 50px -12px rgba(0, 0, 0, 0.65)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom luxury micro-interactions & animations */
+        body {
+            background-color: #07170E;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(26, 71, 49, 0.45) 0%, transparent 65%),
+                radial-gradient(circle at 85% 90%, rgba(212, 175, 55, 0.08) 0%, transparent 50%);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Subtle grain/linen pattern overlay for tactile card feel */
+        .card-texture {
+            background-image: radial-gradient(rgba(212, 175, 55, 0.06) 1px, transparent 0);
+            background-size: 20px 20px;
+        }
+
+        /* Staggered Entrance Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-reveal {
+            opacity: 0;
+            animation: fadeInUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .delay-1 { animation-delay: 0.08s; }
+        .delay-2 { animation-delay: 0.16s; }
+        .delay-3 { animation-delay: 0.24s; }
+        .delay-4 { animation-delay: 0.32s; }
+        .delay-5 { animation-delay: 0.40s; }
+        .delay-6 { animation-delay: 0.48s; }
+
+        /* Gold Shimmer Effect on Action Buttons */
+        .btn-luxury {
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+        }
+
+        .btn-luxury::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(212, 175, 55, 0.14),
+                transparent
+            );
+            transform: skewX(-20deg);
+            transition: left 0.65s ease;
+            pointer-events: none;
+        }
+
+        .btn-luxury:hover::after {
+            left: 150%;
+        }
+
+        .btn-luxury:active {
+            transform: scale(0.98);
+        }
+
+        /* Modal Backdrop & Sheet Transition */
+        .modal-backdrop {
+            transition: opacity 0.3s ease;
+        }
+        .modal-sheet {
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+    </style>
+</head>
+<body class="min-h-screen text-cream font-sans flex items-center justify-center p-0 sm:p-4 selection:bg-gold-500 selection:text-forest-950">
+
+    <!-- =====================================================================
+         CONFIGURATION SCRIPT (Update Store URLs & Wi-Fi Credentials Here)
+         ===================================================================== -->
+    <script>
+        const STORE_CONFIG = {
+            wifiSsid: "ADAL_MARKET_FREE",
+            wifiPassword: "adal2026",
+            twoGisUrl: "https://2gis.kz/almaty/geo/70000001118538867/76.854639,43.266827",
+            instagramUrl: "https://www.instagram.com/adal_market_yi_dami?lqvp=MTUxamJiMXBseGpq",
+            whatsappUrl: "https://chat.whatsapp.com/J37ygDFjNhvHu67olBz5Qq",
+            storeHours: "09:00 – 22:00"
+        };
+    </script>
+
+    <!-- =====================================================================
+         MAIN DIGITAL BUSINESS CARD CONTAINER
+         ===================================================================== -->
+    <main class="w-full max-w-[430px] min-h-[100dvh] sm:min-h-0 bg-gradient-to-b from-forest-900 via-forest-900 to-forest-950 sm:rounded-[32px] border-x-0 sm:border border-gold-500/35 shadow-card-depth card-texture relative flex flex-col justify-between px-5 py-6 sm:p-7 overflow-hidden">
+        
+        <!-- Decorative Top Corner Gold Filigree Lines -->
+        <div class="pointer-events-none absolute top-3.5 left-3.5 w-7 h-7 border-t border-l border-gold-500/40 rounded-tl-xl"></div>
+        <div class="pointer-events-none absolute top-3.5 right-3.5 w-7 h-7 border-t border-r border-gold-500/40 rounded-tr-xl"></div>
+
+        <!-- =================================================================
+             BRAND HEADER: BESPOKE GOLD BULL EMBLEM, BRAND NAME & SLOGAN
+             ================================================================= -->
+        <header class="flex flex-col items-center text-center pt-1 pb-2">
+            <!-- Ornate Gold Medallion with Professional Vector Bull Head -->
+            <div class="animate-reveal delay-1 relative mb-3">
+                <!-- Soft Radial Gold Glow Behind Emblem -->
+                <div class="absolute inset-0 rounded-full bg-gold-500/20 blur-xl scale-110 pointer-events-none"></div>
+                
+                <!-- Double-Ring Gold Medallion -->
+                <div class="relative w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-b from-forest-800 to-forest-950 border-2 border-gold-500/75 p-1.5 shadow-gold-glow flex items-center justify-center">
+                    <div class="w-full h-full rounded-full border border-gold-400/35 flex items-center justify-center bg-forest-950/60">
+                        <!-- Custom Bespoke Vector Bull Head Emblem -->
+                        <svg class="w-16 h-16 sm:w-20 sm:h-20 drop-shadow-[0_2px_8px_rgba(212,175,55,0.35)]" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="ADAL MARKET Bull Emblem">
+                            <defs>
+                                <linearGradient id="bullGoldGrad" x1="15" y1="15" x2="105" y2="105" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#F7E7B4"/>
+                                    <stop offset="45%" stop-color="#D4AF37"/>
+                                    <stop offset="100%" stop-color="#9E7B36"/>
+                                </linearGradient>
+                                <linearGradient id="bullGoldDark" x1="60" y1="30" x2="60" y2="105" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#E5C76B"/>
+                                    <stop offset="100%" stop-color="#8A6928"/>
+                                </linearGradient>
+                            </defs>
+
+                            <!-- Majestic Sweeping Horns -->
+                            <path d="M36 44C21 39 14 27 18 14C22 23 30 28 43 30L47 39L36 44Z" fill="url(#bullGoldGrad)"/>
+                            <path d="M84 44C99 39 106 27 102 14C98 23 90 28 77 30L73 39L84 44Z" fill="url(#bullGoldGrad)"/>
+
+                            <!-- Upper Crown & Forehead Crest -->
+                            <path d="M44 33L60 28L76 33L81 44L60 49L39 44L44 33Z" fill="url(#bullGoldGrad)"/>
+                            <path d="M51 35L60 32L69 35L60 42L51 35Z" fill="#07170E" opacity="0.45"/>
+
+                            <!-- Ears -->
+                            <path d="M37 46L23 48L29 56L39 54L37 46Z" fill="url(#bullGoldDark)"/>
+                            <path d="M83 46L97 48L91 56L81 54L83 46Z" fill="url(#bullGoldDark)"/>
+
+                            <!-- Sculpted Cheekbones & Brow Facets -->
+                            <path d="M39 46L60 51L81 46L85 64L74 82L60 86L46 82L35 64L39 46Z" fill="url(#bullGoldGrad)"/>
+                            
+                            <!-- Geometric Facial Highlights & Shadow Planes -->
+                            <path d="M60 51L46 82L35 64L39 46L60 51Z" fill="#FFF8DC" opacity="0.18"/>
+                            <path d="M60 51L74 82L85 64L81 46L60 51Z" fill="#07170E" opacity="0.18"/>
+
+                            <!-- Fierce Eyes -->
+                            <path d="M42 56L51 59L44 62L42 56Z" fill="#07170E"/>
+                            <path d="M78 56L69 59L76 62L78 56Z" fill="#07170E"/>
+
+                            <!-- Bridge of Nose -->
+                            <path d="M55 52H65L63 79H57L55 52Z" fill="url(#bullGoldDark)"/>
+
+                            <!-- Muzzle & Nostrils -->
+                            <path d="M46 82L60 85L74 82L71 97L60 101L49 97L46 82Z" fill="url(#bullGoldGrad)"/>
+                            <circle cx="53" cy="90" r="2.3" fill="#07170E"/>
+                            <circle cx="67" cy="90" r="2.3" fill="#07170E"/>
+
+                            <!-- Subtle Gold Nose Ring -->
+                            <path d="M54 97C54 102 66 102 66 97" stroke="#F7E7B4" stroke-width="2.2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Brand Name in Luxury Serif Display -->
+            <h1 class="animate-reveal delay-2 font-display text-2xl sm:text-[28px] font-bold tracking-[0.14em] bg-gradient-to-r from-gold-300 via-gold-500 to-gold-300 bg-clip-text text-transparent uppercase leading-tight">
+                ADAL MARKET
+            </h1>
+
+            <!-- Slogan «Ауыл дәмі» Framed by Gold Hairline Dividers -->
+            <div class="animate-reveal delay-2 flex items-center justify-center gap-3 mt-1.5 w-full max-w-[270px]">
+                <span class="h-[1px] flex-1 bg-gradient-to-r from-transparent to-gold-500/70"></span>
+                <p class="font-serifAccent italic text-lg sm:text-xl font-semibold text-cream tracking-wide">
+                    «Ауыл дәмі»
+                </p>
+                <span class="h-[1px] flex-1 bg-gradient-to-l from-transparent to-gold-500/70"></span>
+            </div>
+        </header>
+
+        <!-- =================================================================
+             CORE ACTION BUTTONS (FOUR LARGE THUMB-FRIENDLY ROUNDED BUTTONS)
+             ================================================================= -->
+        <section aria-label="Негізгі сілтемелер" class="flex flex-col gap-3 my-auto py-2">
+
+            <!-- 1. WI-FI BUTTON -->
+            <button type="button" onclick="openWifiModal()" class="animate-reveal delay-3 btn-luxury group w-full min-h-[68px] rounded-2xl bg-forest-800/85 hover:bg-forest-800 border border-gold-500/45 hover:border-gold-400 px-4 py-3 flex items-center justify-between text-left shadow-lg cursor-pointer">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 text-forest-950 flex items-center justify-center shrink-0 shadow-md group-hover:scale-105 transition-transform">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
+                            <path d="M1.42 9a16 16 0 0 1 21.16 0"/>
+                            <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+                            <line x1="12" y1="20" x2="12.01" y2="20" stroke-width="3"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="block text-[15px] sm:text-base font-bold text-cream tracking-tight leading-snug">Wi-Fi</span>
+                        <span class="block text-xs text-gold-300/90 font-medium mt-0.5">Тегін Wi-Fi желісіне қосылу</span>
+                    </div>
+                </div>
+                <div class="w-8 h-8 rounded-full bg-gold-500/10 border border-gold-500/30 flex items-center justify-center text-gold-400 group-hover:bg-gold-500 group-hover:text-forest-950 transition-colors shrink-0">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+                </div>
+            </button>
+
+            <!-- 2. 2GIS REVIEW BUTTON -->
+            <a id="link-2gis" href="https://2gis.kz/almaty/geo/70000001118538867/76.854639,43.266827" target="_blank" rel="noopener noreferrer" class="animate-reveal delay-4 btn-luxury group w-full min-h-[68px] rounded-2xl bg-forest-800/85 hover:bg-forest-800 border border-gold-500/45 hover:border-gold-400 px-4 py-3 flex items-center justify-between text-left shadow-lg">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-[#19AA1E] text-white flex flex-col items-center justify-center shrink-0 shadow-md border border-white/15 group-hover:scale-105 transition-transform">
+                        <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        <span class="text-[8px] font-extrabold tracking-tighter leading-none">2GIS</span>
+                    </div>
+                    <div>
+                        <span class="block text-[15px] sm:text-base font-bold text-cream tracking-tight leading-snug">2GIS</span>
+                        <span class="block text-xs text-cream/80 font-medium mt-0.5 flex items-center gap-1"><span>2GIS-те пікір қалдыру</span><span class="text-gold-400">★</span></span>
+                    </div>
+                </div>
+                <div class="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-cream/75 group-hover:border-gold-400 group-hover:text-gold-400 transition-colors shrink-0">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+                </div>
+            </a>
+
+            <!-- 3. INSTAGRAM BUTTON -->
+            <a id="link-instagram" href="https://www.instagram.com/adal_market_yi_dami?lqvp=MTUxamJiMXBseGpq" target="_blank" rel="noopener noreferrer" class="animate-reveal delay-5 btn-luxury group w-full min-h-[68px] rounded-2xl bg-forest-800/85 hover:bg-forest-800 border border-gold-500/45 hover:border-gold-400 px-4 py-3 flex items-center justify-between text-left shadow-lg">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] text-white flex items-center justify-center shrink-0 shadow-md border border-white/15 group-hover:scale-105 transition-transform">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke-width="2.5"/></svg>
+                    </div>
+                    <div>
+                        <span class="block text-[15px] sm:text-base font-bold text-cream tracking-tight leading-snug">Instagram парақшамыз</span>
+                        <span class="block text-xs text-cream/80 font-medium mt-0.5">@adal_market_yi_dami • Жазылу</span>
+                    </div>
+                </div>
+                <div class="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-cream/75 group-hover:border-gold-400 group-hover:text-gold-400 transition-colors shrink-0">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+                </div>
+            </a>
+
+            <!-- 4. WHATSAPP COMMUNITY BUTTON -->
+            <a id="link-whatsapp" href="https://chat.whatsapp.com/J37ygDFjNhvHu67olBz5Qq" target="_blank" rel="noopener noreferrer" class="animate-reveal delay-6 btn-luxury group w-full min-h-[68px] rounded-2xl bg-forest-800/85 hover:bg-forest-800 border border-gold-500/45 hover:border-gold-400 px-4 py-3 flex items-center justify-between text-left shadow-lg">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-[#25D366] text-white flex items-center justify-center shrink-0 shadow-md border border-white/15 group-hover:scale-105 transition-transform">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.188-1.359a9.927 9.927 0 0 0 4.843 1.258h.004c5.515 0 9.968-4.453 9.968-9.969 0-2.663-1.037-5.167-2.921-7.051A9.903 9.903 0 0 0 12.031 2zm5.822 14.265c-.246.692-1.434 1.324-1.984 1.406-.508.076-1.15.108-1.857-.117-.429-.136-.979-.318-1.684-.623-2.964-1.28-4.899-4.263-5.047-4.46-.148-.197-1.206-1.605-1.206-3.062 0-1.457.763-2.173 1.034-2.469.271-.296.591-.37.788-.37.197 0 .394.002.567.01.182.009.426-.069.666.508.246.592.838 2.048.912 2.196.074.148.123.321.025.518-.099.197-.148.321-.296.493-.148.173-.311.386-.444.518-.148.148-.302.309-.13.605.173.296.767 1.265 1.647 2.049 1.132 1.009 2.086 1.322 2.382 1.47.296.148.468.123.641-.074.173-.197.739-.863.936-1.159.197-.296.394-.247.665-.148.271.099 1.725.814 2.021.962.296.148.493.222.567.345.074.124.074.716-.172 1.408z"/></svg>
+                    </div>
+                    <div>
+                        <span class="block text-[15px] sm:text-base font-bold text-cream tracking-tight leading-snug">WhatsApp</span>
+                        <span class="block text-xs text-cream/80 font-medium mt-0.5">WhatsApp қауымдастығына қосылу</span>
+                    </div>
+                </div>
+                <div class="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-cream/75 group-hover:border-gold-400 group-hover:text-gold-400 transition-colors shrink-0">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+                </div>
+            </a>
+        </section>
+
+        <!-- =================================================================
+             MINIMALIST FOOTER: LOCATION & QUALITY BADGE
+             ================================================================= -->
+        <footer class="animate-reveal delay-6 pt-3.5 mt-1 border-t border-gold-500/20 flex items-center justify-center text-xs">
+            <div class="inline-flex items-center gap-2 bg-forest-950/80 border border-gold-500/25 rounded-full px-4 py-1.5 shadow-inner">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span class="text-cream/90 font-medium tracking-wide">Алматы</span>
+                <span class="text-gold-400">•</span>
+                <span class="text-gold-300 font-semibold">Жаңа ет және азық-түлік</span>
+            </div>
+        </footer>
+    </main>
+
+    <!-- WI-FI CONNECTION BOTTOM-SHEET MODAL -->
+    <div id="wifi-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="wifi-modal-title">
+        <div id="wifi-backdrop" onclick="closeWifiModal()" class="modal-backdrop fixed inset-0 bg-black/75 backdrop-blur-sm opacity-0"></div>
+        <div id="wifi-sheet" class="modal-sheet relative w-full max-w-[420px] bg-forest-900 border-t sm:border border-gold-500/45 rounded-t-[28px] sm:rounded-[28px] p-6 shadow-2xl transform translate-y-full sm:translate-y-8">
+            <div class="w-10 h-1 bg-gold-500/30 rounded-full mx-auto mb-4 sm:hidden"></div>
+            <div class="flex items-start justify-between mb-5">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 text-forest-950 flex items-center justify-center shadow-md">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20" stroke-width="3"/></svg>
+                    </div>
+                    <div>
+                        <h2 id="wifi-modal-title" class="text-lg font-bold text-cream leading-tight">ADAL MARKET Wi-Fi</h2>
+                        <p class="text-xs text-gold-300/80 mt-0.5">Қонақтарға арналған тегін интернет</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeWifiModal()" aria-label="Жабу" class="w-9 h-9 rounded-full bg-forest-950/80 border border-gold-500/25 text-cream/70 hover:text-cream flex items-center justify-center transition-colors cursor-pointer">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div class="space-y-3 bg-forest-950/85 border border-gold-500/25 rounded-2xl p-4 mb-4">
+                <div class="flex items-center justify-between pb-3 border-b border-gold-500/15">
+                    <div>
+                        <span class="block text-[11px] uppercase tracking-wider text-cream/55">Желі атауы / Сеть (SSID)</span>
+                        <span id="display-ssid" class="block text-base font-bold text-cream tracking-wide mt-0.5 select-all">ADAL_MARKET_FREE</span>
+                    </div>
+                    <span class="text-[11px] font-semibold text-emerald-400 bg-emerald-400/10 border border-emerald-400/25 px-2.5 py-0.5 rounded-full">Ашық / Active</span>
+                </div>
+                <div class="flex items-center justify-between pt-0.5">
+                    <div>
+                        <span class="block text-[11px] uppercase tracking-wider text-cream/55">Құпиясөз / Пароль</span>
+                        <span id="display-pass" class="block text-lg font-mono font-bold text-gold-400 tracking-wider mt-0.5 select-all">adal2026</span>
+                    </div>
+                    <button id="copy-wifi-btn" type="button" onclick="copyWifiPassword()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-gold-400 to-gold-600 hover:from-gold-300 hover:to-gold-500 active:scale-95 text-forest-950 font-bold text-xs uppercase tracking-wider shadow-md flex items-center gap-1.5 transition-all cursor-pointer">
+                        <svg id="copy-icon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                        <span id="copy-btn-text">Көшіру</span>
+                    </button>
+                </div>
+            </div>
+            <div class="flex items-center gap-3.5 bg-forest-800/50 border border-gold-500/20 rounded-2xl p-3.5 mb-5">
+                <div class="w-16 h-16 rounded-xl bg-cream p-1.5 shrink-0 flex items-center justify-center shadow-inner">
+                    <img id="wifi-qr-img" src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&color=0D2818&bgcolor=FAF9F6&data=WIFI%3AT%3AWPA%3BS%3AADAL_MARKET_FREE%3BP%3Aadal2026%3B%3B" alt="Wi-Fi QR Code" class="w-full h-full object-contain rounded" onerror="this.style.display='none'; document.getElementById('wifi-qr-fallback').classList.remove('hidden');">
+                    <div id="wifi-qr-fallback" class="hidden text-forest-950 text-[9px] font-bold text-center leading-tight">WI-FI<br>PASS</div>
+                </div>
+                <p class="text-xs text-cream/80 leading-relaxed"><strong class="text-gold-300 font-semibold">Қалай қосылуға болады:</strong><br>1. Құпиясөзді көшіріңіз.<br>2. Телефон баптауларынан <span class="text-cream font-semibold">ADAL_MARKET_FREE</span> желісін таңдаңыз.</p>
+            </div>
+            <button type="button" onclick="closeWifiModal()" class="w-full py-3.5 rounded-xl bg-forest-800 hover:bg-forest-700 border border-gold-500/30 text-cream font-semibold text-sm transition-colors cursor-pointer">Дайын / Готово</button>
+        </div>
+    </div>
+
+    <!-- SUBTLE TOAST NOTIFICATION -->
+    <div id="toast-banner" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300 bg-forest-950 border border-gold-500/60 text-cream px-4 py-2.5 rounded-full shadow-2xl flex items-center gap-2 text-xs font-semibold whitespace-nowrap">
+        <span class="w-2 h-2 rounded-full bg-gold-400"></span>
+        <span id="toast-message">Сілтеме көшірілді!</span>
+    </div>
+
+    <!-- INTERACTIVE LOGIC (Wi-Fi Modal, Clipboard Copy, Web Share) -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('link-2gis').href = STORE_CONFIG.twoGisUrl;
+            document.getElementById('link-instagram').href = STORE_CONFIG.instagramUrl;
+            document.getElementById('link-whatsapp').href = STORE_CONFIG.whatsappUrl;
+            document.getElementById('display-ssid').textContent = STORE_CONFIG.wifiSsid;
+            document.getElementById('display-pass').textContent = STORE_CONFIG.wifiPassword;
+
+            const wifiPayload = `WIFI:T:WPA;S:${STORE_CONFIG.wifiSsid};P:${STORE_CONFIG.wifiPassword};;`;
+            const qrImg = document.getElementById('wifi-qr-img');
+            if (qrImg) {
+                qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=140x140&color=0D2818&bgcolor=FAF9F6&data=${encodeURIComponent(wifiPayload)}`;
+            }
+        });
+
+        function openWifiModal() {
+            const modal = document.getElementById('wifi-modal');
+            const backdrop = document.getElementById('wifi-backdrop');
+            const sheet = document.getElementById('wifi-sheet');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            requestAnimationFrame(() => {
+                backdrop.classList.remove('opacity-0');
+                backdrop.classList.add('opacity-100');
+                sheet.classList.remove('translate-y-full', 'sm:translate-y-8');
+                sheet.classList.add('translate-y-0');
+            });
+        }
+
+        function closeWifiModal() {
+            const modal = document.getElementById('wifi-modal');
+            const backdrop = document.getElementById('wifi-backdrop');
+            const sheet = document.getElementById('wifi-sheet');
+            backdrop.classList.remove('opacity-100');
+            backdrop.classList.add('opacity-0');
+            sheet.classList.remove('translate-y-0');
+            sheet.classList.add('translate-y-full', 'sm:translate-y-8');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 300);
+        }
+
+        function copyTextFallback(text) {
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-9999px';
+            textArea.style.top = '0';
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            try {
+                document.execCommand('copy');
+            } catch (err) {
+                console.error('Copy fallback failed', err);
+            }
+            document.body.removeChild(textArea);
+        }
+
+        function copyWifiPassword() {
+            const password = STORE_CONFIG.wifiPassword;
+            copyTextFallback(password);
+            const btn = document.getElementById('copy-wifi-btn');
+            const btnText = document.getElementById('copy-btn-text');
+            const copyIcon = document.getElementById('copy-icon');
+            btn.classList.remove('from-gold-400', 'to-gold-600', 'text-forest-950');
+            btn.classList.add('bg-emerald-500', 'text-white');
+            btnText.textContent = 'Көшірілді!';
+            copyIcon.innerHTML = '<polyline points="20 6 9 17 4 12"></polyline>';
+            showToast('Wi-Fi құпиясөзі көшірілді / Пароль скопирован!');
+            setTimeout(() => {
+                btn.classList.add('from-gold-400', 'to-gold-600', 'text-forest-950');
+                btn.classList.remove('bg-emerald-500', 'text-white');
+                btnText.textContent = 'Көшіру';
+                copyIcon.innerHTML = '<rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>';
+            }, 2200);
+        }
+
+        async function shareBusinessCard() {
+            const shareData = {
+                title: 'ADAL MARKET — «Ауыл дәмі»',
+                text: 'ADAL MARKET — Ет және азық-түлік дүкені («Ауыл дәмі»). Біздің байланыс және 2GIS парақшамыз:',
+                url: window.location.href
+            };
+            if (navigator.share) {
+                try {
+                    await navigator.share(shareData);
+                } catch (err) {
+                    // User cancelled share sheet
+                }
+            } else {
+                copyTextFallback(window.location.href);
+                showToast('Визитка сілтемесі көшірілді!');
+            }
+        }
+
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast-banner');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-4');
+            }, 2500);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeWifiModal();
+        });
+    </script>
+</body>
+</html>
